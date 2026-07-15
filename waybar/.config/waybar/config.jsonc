@@ -2,7 +2,7 @@
   "position": "top",
   "modules-left": ["hyprland/workspaces"],
   "modules-center": ["hyprland/window"],
-  "modules-right": ["bluetooth", "network", "pulseaudio", "hyprland/language", "battery", "clock", "custom/power"],
+  "modules-right": ["bluetooth", "network", "pulseaudio", "hyprland/language", "battery", "temperature","clock", "custom/power"],
   "clock": {
     "format": "<span foreground='#f5c2e7'>   </span>{:%a %d %H:%M}",
     "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
@@ -22,12 +22,33 @@
     "format-icons": ["", "", "", "", ""],
     "tooltip-format": "{time}"
   },
+
+  "temperature": {
+    "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input", // Optional: specify path if default fails [5]
+    "critical-threshold": 80, // Temperature in °C to trigger critical [8]
+    "format": "{icon} {temperatureC}°C",
+    "format-icons": ["", "", ""], // Needs Nerd Fonts [8]
+    "interval": 2
+  },
+
+
+
+  "bluetooth": {
+    "format": " {status}",
+    "format-disabled": "!", // Icon for disabled
+    "format-connected": " {num_connections}",
+    "tooltip-format": "{controller_alias}\t{controller_address}",
+    "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+    "on-click": "blueman-manager" // Opens Blueman on click
+  },
   "network": {
-    "format-wifi": "<span size='13000' foreground='#f5e0dc'>  </span>{essid}",
+    "format-wifi": "  {signalStrength}% {essid}",
     "format-ethernet": "<span size='13000' foreground='#f5e0dc'>󰤭  </span> Disconnected",
     "format-linked": "{ifname} (No IP) ",
     "format-disconnected": "<span size='13000' foreground='#f5e0dc'>  </span>Disconnected",
-    "tooltip-format-wifi": "Signal Strenght: {signalStrength}%"
+    "tooltip-format-wifi": "Signal Strenght: {signalStrength}%",
+    "on-click": "nm-connection-editor"
   },
   "pulseaudio": {
     "format": "{icon}  {volume}%",
@@ -39,17 +60,17 @@
   },
   "hyprland/workspaces": {
 //    "format": "{name}: {icon}",
-  "format": "{icon}: {windows}",
+"format": "{icon}: {windows}",
 //  "format": "{icon}",
-  "format-icons": {
-    "1": "",
-    "2": "",
-    "3": "",
-    "4": "",
-    "5": "",
-    "active": "",
-    "default": ""
-  },
+"format-icons": {
+  "1": "",
+  "2": "",
+  "3": "",
+  "4": "",
+  "5": "",
+  "active": "",
+  "default": ""
+},
 /*	"format-icons": {
     "active": "",
     "default": ""
@@ -96,6 +117,6 @@
       "reboot": "reboot",
       "suspend": "systemctl suspend",
       "hibernate": "systemctl hibernate",
-    },
+    }
   }
 }
